@@ -1,0 +1,7 @@
+{
+  "lambda_estimate": 0.1998328351625318,
+  "domain_explains_pct": 19.73480989473704,
+  "f_stat": 37.74105954112111,
+  "p_value": 2.220446049250313e-15,
+  "interpretation": "phylogenetic inheritance"
+}

@@ -1,0 +1,17 @@
+{
+  "entry_point": "genetic_code/nee_convergence_paper/analysis/regenerate.py",
+  "analysis_sources": [
+    "genetic_code/comparative_robustness/paper_stats.py",
+    "genetic_code/nee_convergence_paper/analysis/revision_analysis.py"
+  ],
+  "data_directory": "genetic_code/comparative_robustness/data",
+  "results": [
+    "genetic_code/nee_convergence_paper/analysis/paper_stats_results.txt",
+    "genetic_code/nee_convergence_paper/analysis/master_analysis_table.tsv",
+    "genetic_code/nee_convergence_paper/analysis/benchmark_23_channels.tsv",
+    "genetic_code/nee_convergence_paper/manuscript/figure1.pdf",
+    "genetic_code/nee_convergence_paper/manuscript/figure1.png"
+  ],
+  "primary_completeness_threshold": 20,
+  "bootstrap_seed": 20260719
+}

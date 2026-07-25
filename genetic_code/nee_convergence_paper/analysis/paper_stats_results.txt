@@ -1,0 +1,166 @@
+
+========================================================================
+S0  Dataset
+========================================================================
+genomes (repertoire>=20): 387
+domain
+archaea      130
+bacteria     129
+eukaryota    128
+
+========================================================================
+S1  Variation above the decoding floor (D_sw=23) by domain
+========================================================================
+  archaea   n=130  repertoire mean= 42.5 sd= 3.4  box_excess mean=14.9 (x floor = 1.85)
+  bacteria  n=129  repertoire mean= 37.6 sd= 5.0  box_excess mean=11.2 (x floor = 1.63)
+  eukaryota n=128  repertoire mean= 44.9 sd= 4.6  box_excess mean=15.2 (x floor = 1.95)
+  ANOVA repertoire~domain: R2=0.322  F p=4.17e-33
+
+========================================================================
+S2  GC content tunes prokaryotic decoding diversity
+========================================================================
+  archaea   n=124  corr(GC, box_excess) r=+0.405 p=3.02e-06
+  bacteria  n=124  corr(GC, box_excess) r=+0.814 p=1.26e-30
+
+  multivariate (n=231, species clusters=185) R2=0.664
+     gc_content             beta=  +0.125 p=2.82e-14 HC3_p=8.61e-12 cluster_p=4.39e-09
+     log_rrna               beta=  -5.086 p=4.86e-14 HC3_p=9.96e-13 cluster_p=1.73e-09
+     log_gsize              beta=  +5.864 p=1.93e-09 HC3_p=1.95e-07 cluster_p=5.18e-06
+     C(domain)[T.bacteria]  beta=  -2.873 p=1.81e-14 HC3_p=3.90e-12 cluster_p=2.73e-10
+  influence: max Cook's D=0.108; observations above 4/n=7
+  refit excluding those observations: GC beta=+0.105 HC3_p=1.73e-11
+  partial(box_excess, GC | rRNA,gsize,domain):   rho=+0.444 p=1.37e-12
+  partial(box_excess, rRNA | GC,gsize,domain):   rho=-0.489 p=2.75e-15
+  drop-one Delta-R2:
+     remove gc_content  : +0.098
+     remove log_rrna    : +0.096
+     remove log_gsize   : +0.058
+     remove C(domain)   : +0.100
+
+========================================================================
+S3  Wobble-base mechanism (prokaryotes)
+========================================================================
+  corr(GC, frac_GC34) r=+0.493 p=1.31e-16
+  corr(GC, frac_U34 ) r=-0.612 p=6.43e-27
+  corr(frac_GC34, box_excess) r=+0.961 p=7.67e-146
+
+========================================================================
+S4  Temperature as a secondary axis (prokaryotes)
+========================================================================
+  corr(optimum_tmp, frac_U34 ) n=225 r=-0.190 p=4.32e-03
+  corr(optimum_tmp, frac_GC34) n=225 r=+0.329 p=4.46e-07
+  corr(optimum_tmp, box_excess) n=225 r=+0.363 p=2.08e-08
+
+========================================================================
+S5  The prokaryote/eukaryote inosine (I34) dichotomy
+========================================================================
+  archaea   n=130  mean frac_A34=0.001  frac with A34>0.08: 0.00
+  bacteria  n=129  mean frac_A34=0.056  frac with A34>0.08: 0.13
+  eukaryota n=128  mean frac_A34=0.292  frac with A34>0.08: 0.99
+  eukaryota: corr(frac_GC34, box_excess) r=+0.351 p=4.90e-05  (vs r~0.9 in prokaryotes => GC/superwobble mechanism is prokaryote-specific)
+  direct eukaryote GC test: corr(GC, box_excess) n=104 r=+0.042 p=6.70e-01
+  direct eukaryote GC test: corr(GC, repertoire) n=104 r=-0.094 p=3.41e-01
+
+========================================================================
+S6  Diversity vs gene-copy abundance
+========================================================================
+  corr(repertoire, total tRNA genes) all domains r=+0.319 p=1.35e-10
+     archaea   r=+0.590 p=1.58e-13
+     bacteria  r=+0.084 p=3.45e-01
+     eukaryota r=+0.430 p=4.03e-07
+
+========================================================================
+S7  Growth-rate null (prokaryotes with Madin doubling time)
+========================================================================
+  pooled corr(log doubling time, box_excess) n=142 r=+0.378 p=3.50e-06
+     archaea   n= 77 r=+0.221 p=5.36e-02
+     bacteria  n= 65 r=+0.220 p=7.85e-02
+
+========================================================================
+S8  Phylogenetic control and signal sensitivity
+========================================================================
+  molecular (raw branch lengths)   n=178  PGLS GC slope=+0.105 p=1.71e-11   lambda(box_excess)=0.02
+  topology + Grafen lengths        n=194  PGLS GC slope=+0.123 p=1.90e-20   lambda(box_excess)=0.99
+  => GC slope robust under both trees; absolute lambda is NOT (branch-length artefact).
+
+========================================================================
+S9  Annotation-completeness threshold sensitivity
+========================================================================
+  minimum repertoire 16: genomes=388; bacteria n=125 r=+0.802 p=2.45e-29; archaea n=124 r=+0.405 p=3.02e-06
+  minimum repertoire 20: genomes=387; bacteria n=124 r=+0.814 p=1.26e-30; archaea n=124 r=+0.405 p=3.02e-06
+  minimum repertoire 23: genomes=387; bacteria n=124 r=+0.814 p=1.26e-30; archaea n=124 r=+0.405 p=3.02e-06
+  minimum repertoire 25: genomes=387; bacteria n=124 r=+0.814 p=1.26e-30; archaea n=124 r=+0.405 p=3.02e-06
+benchmark groups=23 minimum channels=23
+S0 SAMPLE FLOW
+source rows=390
+domain
+archaea      130
+bacteria     130
+eukaryota    130
+excluded below 20=3
+                         organism    domain  repertoire
+saccharomyces kudriavzevii fm1069 eukaryota           6
+saccharomyces kudriavzevii fm1076 eukaryota           2
+    bacillus anthracis str. a2012  bacteria          18
+primary rows=387 unique species=326
+           genomes  species
+domain                     
+archaea        130      104
+bacteria       129      109
+eukaryota      128      113
+
+S1 PRIMARY MULTIVARIATE MODEL
+OLS: n=231 R2=0.664
+  gc_content               beta=+0.1255 95%CI=[+0.0951,+0.1559] p=2.821e-14
+  log_rrna                 beta=-5.0859 95%CI=[-6.3316,-3.8401] p=4.857e-14
+  log_gsize                beta=+5.8639 95%CI=[+4.0177,+7.7100] p=1.927e-09
+  C(domain)[T.bacteria]    beta=-2.8733 95%CI=[-3.5638,-2.1828] p=1.810e-14
+drop-one Delta-R2 gc_content=0.0983 log_rrna=0.0962 log_gsize=0.0582 C(domain)=0.0999
+cluster bootstrap Delta-R2(GC)-Delta-R2(rRNA): median=+0.0014 95%CI=[-0.0940,+0.1129] Pr(GC>rRNA)=0.513 iterations=2000
+residual diagnostics Jarque-Bera p=1.614e-01 Breusch-Pagan p=5.485e-03
+bounded-response binomial sensitivity: GC log-odds=+0.0223 95%CI=[+0.0211,+0.0235] p=5.447e-294
+one-species median sensitivity: n=185 GC=+0.1371 95%CI=[+0.0966,+0.1776] HC3 p=3.323e-11
+
+S2 CONDITIONAL TEMPERATURE MODEL
+OLS: n=210 R2=0.671
+  gc_content               beta=+0.1337 95%CI=[+0.1018,+0.1655] p=1.642e-14
+  optimum_tmp              beta=+0.0316 95%CI=[+0.0137,+0.0495] p=6.034e-04
+  log_rrna                 beta=-3.9789 95%CI=[-5.3744,-2.5833] p=6.173e-08
+  log_gsize                beta=+5.6654 95%CI=[+3.6678,+7.6630] p=7.155e-08
+  C(domain)[T.bacteria]    beta=-2.6112 95%CI=[-3.3707,-1.8516] p=1.282e-10
+temperature Delta-R2=0.0196
+GC x temperature=-0.0012 95%CI=[-0.0028,+0.0003] HC3 p=1.063e-01
+archaea: n=106 R2=0.463
+  gc_content               beta=+0.0561 95%CI=[+0.0174,+0.0948] p=4.480e-03
+  optimum_tmp              beta=+0.0191 95%CI=[-0.0032,+0.0414] p=9.297e-02
+bacteria: n=104 R2=0.701
+  gc_content               beta=+0.2164 95%CI=[+0.1609,+0.2719] p=2.082e-14
+  optimum_tmp              beta=+0.0617 95%CI=[-0.0021,+0.1256] p=5.808e-02
+
+S3 DOMAIN-APPROPRIATE A34 SUBSTRATES
+archaea: n=130 unrestricted_A34_mean=0.001 relevant_substrate_fraction_mean=nan any_relevant_A34=0.000
+bacteria: n=129 unrestricted_A34_mean=0.056 relevant_substrate_fraction_mean=0.922 any_relevant_A34=0.922
+eukaryota: n=128 unrestricted_A34_mean=0.292 relevant_substrate_fraction_mean=0.954 any_relevant_A34=0.992
+
+S4 PGLS PRIMARY: TAXONOMY TOPOLOGY WITH GRAFEN LENGTHS
+  pooled multivariate: n=180 lambda=0.978 GC=+0.1154 95%CI=[+0.0832,+0.1476] p=4.468e-11
+  bacteria: n=93 lambda=0.976 GC=+0.1480 95%CI=[+0.1025,+0.1934] p=7.927e-09
+  archaea: n=87 lambda=0.943 GC=+0.0413 95%CI=[-0.0033,+0.0858] p=7.301e-02
+  pooled temperature: n=164 lambda=0.972 GC=+0.1179 95%CI=[+0.0831,+0.1527] p=4.973e-10
+    temperature=+0.0097 95%CI=[-0.0131,+0.0325] p=4.065e-01
+
+S5 PGLS SENSITIVITY: RAW MOLECULAR BRANCH LENGTHS
+  pooled multivariate: n=165 lambda=0.025 GC=+0.1467 95%CI=[+0.1099,+0.1835] p=6.638e-13
+  bacteria: n=89 lambda=0.025 GC=+0.1690 95%CI=[+0.1203,+0.2176] p=1.324e-09
+  archaea: n=76 lambda=0.975 GC=+0.0532 95%CI=[-0.0166,+0.1231] p=1.398e-01
+  pooled temperature: n=153 lambda=0.025 GC=+0.1541 95%CI=[+0.1146,+0.1937] p=2.548e-12
+    temperature=+0.0275 95%CI=[+0.0042,+0.0509] p=2.239e-02
+
+S6 MASTER-TABLE COMPLETENESS
+           madin_match  multivariate_complete  temperature_complete  molecular_tree  grafen_tree
+domain                                                                                          
+archaea            124                    113                   106              89          101
+bacteria           124                    118                   104              97          101
+eukaryota            0                      0                     0              96          104
+wrote C:\Users\jonat\AppData\Local\Temp\claude\c--Users-jonat-OneDrive-Documents-research-portfolio-complete\6c0d113d-710d-40de-90c9-c972d60b1874\scratchpad\trna-repo\genetic_code\nee_convergence_paper\manuscript\figure1.pdf
+wrote C:\Users\jonat\AppData\Local\Temp\claude\c--Users-jonat-OneDrive-Documents-research-portfolio-complete\6c0d113d-710d-40de-90c9-c972d60b1874\scratchpad\trna-repo\genetic_code\nee_convergence_paper\manuscript\figure1.png
