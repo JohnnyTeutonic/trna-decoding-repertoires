@@ -1,5 +1,7 @@
 # tRNA decoding repertoires: analysis and reproducibility artifact
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21548989.svg)](https://doi.org/10.5281/zenodo.21548989)
+
 Code, data and generated results for:
 
 > Reich J. *Genomic GC content and translational investment shape tRNA decoding
@@ -7,6 +9,9 @@ Code, data and generated results for:
 
 This repository regenerates every statistic, table and figure reported in the
 manuscript from the supplied inputs.
+
+**Archived release:** version 1.0.0, DOI
+[10.5281/zenodo.21548989](https://doi.org/10.5281/zenodo.21548989).
 
 ## Reproduce
 
